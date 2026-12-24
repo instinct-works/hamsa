@@ -150,7 +150,16 @@ def hide_ime():
 
 
 def type_text(s):
-    adb("shell input text '%s'" % s.replace(" ", "%s").replace("'", ""))
+    """adb input is a stream of key events; long strings drop characters, so send it in pieces."""
+    payload = s.replace(" ", "%s").replace("'", "")
+    for i in range(0, len(payload), 10):
+        adb("shell input text '%s'" % payload[i:i + 10])
+        time.sleep(0.25)
+
+
+def field_text(rid):
+    n = find(dump(), rid=rid)
+    return n["text"] if n else ""
 
 
 def screen():
@@ -181,7 +190,7 @@ def main():
     log(adb("shell getprop ro.build.version.release").stdout.strip(), "API",
         adb("shell getprop ro.build.version.sdk").stdout.strip())
 
-    log(adb("install -r apk/hamsa-1.1.apk").stdout.strip())
+    log(adb("install -r apk/hamsa-1.2.apk").stdout.strip())
     log(adb("install -r apk/testchat.apk").stdout.strip())
 
     adb("shell appops set %s SYSTEM_ALERT_WINDOW allow" % PKG)
@@ -215,6 +224,8 @@ def main():
     tap_node(n, "key field")
     type_text(KEY)
     time.sleep(1)
+    got = field_text(PKG + ":id/key_input")
+    log("key field holds", len(got), "chars; expected", len(KEY), "; equal:", got == KEY)
     shot("03-key-typed.png")
     hide_ime()
 
@@ -301,6 +312,8 @@ def main():
         tap_node(inp, "panel input")
     type_text(WIRE)
     time.sleep(1)
+    got = field_text(PKG + ":id/input")
+    log("panel input holds", len(got), "chars; expected", len(WIRE), "; equal:", got == WIRE)
     shot("12-wire-pasted.png")
     act = find(dump(), rid=PKG + ":id/btn_action")
     if act:

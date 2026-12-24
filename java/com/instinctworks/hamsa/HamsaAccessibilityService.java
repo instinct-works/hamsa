@@ -2,6 +2,8 @@ package com.instinctworks.hamsa;
 
 import android.accessibilityservice.AccessibilityService;
 import android.os.Bundle;
+import java.util.List;
+import android.view.accessibility.AccessibilityWindowInfo;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 
@@ -124,6 +126,8 @@ public class HamsaAccessibilityService extends AccessibilityService {
     }
 
     private AccessibilityNodeInfo target() {
+        AccessibilityNodeInfo inWindow = findInOtherWindows();
+        if (inWindow != null) return inWindow;
         if (lastExternalEditable != null) {
             try {
                 lastExternalEditable.refresh();
@@ -149,6 +153,56 @@ public class HamsaAccessibilityService extends AccessibilityService {
             } catch (Throwable ignored) {
             }
             if (isEditable(focused)) return focused;
+        }
+        return null;
+    }
+
+    /**
+     * Looks through the other apps' windows for an editable field. This works even while Hamsa's
+     * own panel holds the focus, which is exactly the case when he presses the seal button.
+     */
+    private AccessibilityNodeInfo findInOtherWindows() {
+        try {
+            List<AccessibilityWindowInfo> windows = getWindows();
+            if (windows == null) return null;
+            for (AccessibilityWindowInfo w : windows) {
+                if (w == null || w.getType() != AccessibilityWindowInfo.TYPE_APPLICATION) continue;
+                AccessibilityNodeInfo root = w.getRoot();
+                if (root == null) continue;
+                CharSequence pkg = root.getPackageName();
+                if (pkg == null || pkg.toString().equals(getPackageName())) continue;
+                AccessibilityNodeInfo focused = null;
+                try {
+                    focused = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
+                } catch (Throwable ignored) {
+                }
+                if (isEditable(focused)) {
+                    remember(focused, pkg.toString());
+                    return focused;
+                }
+                AccessibilityNodeInfo first = firstEditable(root, 0);
+                if (first != null) {
+                    remember(first, pkg.toString());
+                    return first;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private AccessibilityNodeInfo firstEditable(AccessibilityNodeInfo node, int depth) {
+        if (node == null || depth > 14) return null;
+        try {
+            if (node.isEditable() && node.isVisibleToUser()) return node;
+            int n = node.getChildCount();
+            for (int i = 0; i < n; i++) {
+                AccessibilityNodeInfo child = node.getChild(i);
+                if (child == null) continue;
+                AccessibilityNodeInfo hit = firstEditable(child, depth + 1);
+                if (hit != null) return hit;
+            }
+        } catch (Throwable ignored) {
         }
         return null;
     }
