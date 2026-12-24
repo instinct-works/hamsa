@@ -127,9 +127,11 @@ public class OverlayService extends Service {
         if (bubble != null) return;
         bubble = LayoutInflater.from(new android.view.ContextThemeWrapper(this, R.style.HamsaTheme))
                 .inflate(R.layout.overlay_bubble, null);
+        // A window ignores the root view's own layout size, so the bubble window is sized here.
+        int bubbleSize = dp(54);
         bubbleParams = new WindowManager.LayoutParams(
-                WindowManager.LayoutParams.WRAP_CONTENT,
-                WindowManager.LayoutParams.WRAP_CONTENT,
+                bubbleSize,
+                bubbleSize,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                         | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,

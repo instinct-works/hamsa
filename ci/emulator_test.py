@@ -176,7 +176,7 @@ def main():
     log(adb("shell getprop ro.build.version.release").stdout.strip(), "API",
         adb("shell getprop ro.build.version.sdk").stdout.strip())
 
-    log(adb("install -r apk/hamsa-1.0.apk").stdout.strip())
+    log(adb("install -r apk/hamsa-1.1.apk").stdout.strip())
     log(adb("install -r apk/testchat.apk").stdout.strip())
 
     adb("shell appops set %s SYSTEM_ALERT_WINDOW allow" % PKG)
@@ -230,8 +230,9 @@ def main():
     time.sleep(5)
     svc = adb("shell dumpsys activity services %s | grep -c OverlayService" % PKG).stdout.strip()
     log("overlay service entries on device:", svc)
-    windows = adb("shell dumpsys window windows | grep -c %s" % PKG).stdout.strip()
-    log("hamsa windows on screen:", windows)
+    frames = adb("shell dumpsys window windows | grep -E 'Window #|mFrame=|Frames:' | grep -A2 %s" % PKG).stdout
+    log("---- hamsa windows ----")
+    log(frames.strip()[:1200])
     shot("05-bubble-over-chat.png")
 
     # 3. open the panel by tapping the bubble (position is fixed by the app)
