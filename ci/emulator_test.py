@@ -114,6 +114,14 @@ def tap_node(n, what=""):
     time.sleep(0.6)
 
 
+def hide_ime():
+    """Close the keyboard if it is up, so the next tap lands on the app, not on keys."""
+    out = adb("shell dumpsys input_method").stdout
+    if "mInputShown=true" in out:
+        adb("shell input keyevent 4")
+        time.sleep(0.8)
+
+
 def type_text(s):
     adb("shell input text '%s'" % s.replace(" ", "%s").replace("'", ""))
 
@@ -173,19 +181,27 @@ def main():
     type_text(KEY)
     time.sleep(1)
     shot("03-key-typed.png")
+    hide_ime()
 
+    hide_ime()
     n = find(dump(), text="احفظ المفتاح")
     if n:
         tap_node(n, "save key")
     time.sleep(1)
+    hide_ime()
     shot("04-key-saved.png")
 
+    hide_ime()
     n = find(dump(), text="افتح همسة")
     if not n:
         log("FAILED: start button not found")
         return 1
     tap_node(n, "start overlay")
-    time.sleep(4)
+    time.sleep(5)
+    svc = adb("shell dumpsys activity services %s | grep -c OverlayService" % PKG).stdout.strip()
+    log("overlay service entries on device:", svc)
+    windows = adb("shell dumpsys window windows | grep -c %s" % PKG).stdout.strip()
+    log("hamsa windows on screen:", windows)
     shot("05-bubble-over-chat.png")
 
     # 3. open the panel by tapping the bubble (position is fixed by the app)
