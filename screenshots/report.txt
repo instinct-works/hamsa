@@ -7,41 +7,40 @@ Performing Streamed Install
 Success
 accessibility: com.instinctworks.hamsa/com.instinctworks.hamsa.HamsaAccessibilityService
 tap chat input (focus it) 669 2188
-shot 01-test-chat-app.png 44770 bytes
-shot 02-hamsa-setup.png 162996 bytes
+shot 01-test-chat-app.png 45494 bytes
+shot 02-hamsa-setup.png 163615 bytes
 tap field key_input 540 746
 key field holds 43 chars; expected 43 ; equal: True
-shot 03-key-typed.png 172639 bytes
+shot 03-key-typed.png 175627 bytes
 tap save key 770 893
-shot 04-key-saved.png 185894 bytes
+shot 04-key-saved.png 188779 bytes
 tap start overlay 540 1779
 overlay service entries on device: 3
 ---- hamsa windows ----
-Window #7 Window{165728a u0 com.instinctworks.hamsa}:
+Window #7 Window{eaba5e8 u0 com.instinctworks.hamsa}:
     Frames: parent=[0,136][1080,2274] display=[-100000,-100000][100000,100000] frame=[22,1033][170,1181] last=[22,1033][170,1181] insetsChanged=false
-  Window #8 Window{1cdd9a0 u0 ShellDropTarget}:
+  Window #8 Window{6b8ccb2 u0 ShellDropTarget}:
 --
-  Window #12 Window{889a33 u0 com.instinctworks.hamsa/com.instinctworks.hamsa.MainActivity}:
+  Window #12 Window{f47e894 u0 com.instinctworks.hamsa/com.instinctworks.hamsa.MainActivity}:
     Frames: parent=[0,0][1080,2340] display=[0,0][1080,2340] frame=[0,0][1080,2340] last=[0,0][1080,2340] insetsChanged=false
-  Window #13 Window{beb7bd4 u0 com.android.systemui.wallpapers.ImageWallpaper}:
-shot 05-bubble-over-chat.png 111771 bytes
+  Window #13 Window{1f4ccfd u0 com.android.systemui.wallpapers.ImageWallpaper}:
+shot 05-bubble-over-chat.png 59099 bytes
 bubble expected at 96 1056
-shot 06-panel-over-chat.png 83346 bytes
-shot 07-panel-open.png 83879 bytes
-shot 08-typed-in-panel.png 85258 bytes
+shot 06-panel-over-chat.png 83613 bytes
+shot 07-panel-open.png 84111 bytes
+shot 08-typed-in-panel.png 119254 bytes
 tap seal button 161 714
-shot 09-sealed-status.png 121977 bytes
-tap minimise 211 339
-shot 10-sealed-text-in-chat-field.png 140067 bytes
-tap chat send 143 1406
-shot 11-sent-in-chat.png 143027 bytes
+shot 09-sealed-status.png 119254 bytes
+shot 10-sealed-text-in-chat-field.png 119254 bytes
+tap chat send 143 1452
+shot 11-sent-in-chat.png 115325 bytes
 tap read tab 309 458
 panel input holds 143 chars; expected 143 ; equal: True
-shot 12-wire-pasted.png 134786 bytes
+shot 12-wire-pasted.png 131840 bytes
 tap open button 161 775
-shot 13-decrypted.png 101356 bytes
+shot 13-decrypted.png 100765 bytes
 ---- declared permissions on device ----
-        e8fb19e com.instinctworks.hamsa/.HamsaAccessibilityService filter 980f47f permission android.permission.BIND_ACCESSIBILITY_SERVICE
+        479f3eb com.instinctworks.hamsa/.HamsaAccessibilityService filter 300a548 permission android.permission.BIND_ACCESSIBILITY_SERVICE
     installPermissionsFixed=true
     requested permissions:
       android.permission.SYSTEM_ALERT_WINDOW
