@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:fillViewport="true"
+    android:background="@color/bg"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="26dp"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:fontFamily="@font/almarai_extrabold"
+            android:textSize="34sp"
+            android:textColor="@color/ink"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/tagline"
+            android:fontFamily="@font/cairo"
+            android:textSize="12.5sp"
+            android:lineSpacingExtra="3dp"
+            android:textColor="@color/muted" />
+
+        <!-- key card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="15dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/key_title"
+                android:fontFamily="@font/almarai_bold"
+                android:textSize="15sp"
+                android:textColor="@color/ink" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="@string/key_desc"
+                android:fontFamily="@font/plex_regular"
+                android:textSize="11.5sp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/muted" />
+
+            <EditText
+                android:id="@+id/key_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:minHeight="46dp"
+                android:background="@drawable/bg_input"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="11dp"
+                android:paddingBottom="11dp"
+                android:hint="@string/key_hint"
+                android:fontFamily="@font/plex_regular"
+                android:textSize="13sp"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/hint"
+                android:textDirection="ltr"
+                android:gravity="start|center_vertical"
+                android:inputType="textVisiblePassword|textNoSuggestions"
+                android:importantForAutofill="no" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btn_save_key"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/key_save"
+                    android:fontFamily="@font/almarai_bold"
+                    android:textSize="13sp"
+                    android:textColor="@color/white"
+                    android:background="@drawable/bg_action"
+                    android:clickable="true" />
+
+                <TextView
+                    android:id="@+id/btn_new_key"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/key_new"
+                    android:fontFamily="@font/almarai_bold"
+                    android:textSize="13sp"
+                    android:textColor="@color/lilac_deep"
+                    android:background="@drawable/bg_btn_ghost"
+                    android:clickable="true" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/key_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:fontFamily="@font/plex_regular"
+                android:textSize="11sp"
+                android:textColor="@color/muted" />
+        </LinearLayout>
+
+        <!-- permissions card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="15dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/perm_title"
+                android:fontFamily="@font/almarai_bold"
+                android:textSize="15sp"
+                android:textColor="@color/ink" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/perm_overlay"
+                        android:fontFamily="@font/plex_medium"
+                        android:textSize="13sp"
+                        android:textColor="@color/ink" />
+
+                    <TextView
+                        android:id="@+id/overlay_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/plex_regular"
+                        android:textSize="11sp"
+                        android:textColor="@color/muted" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btn_overlay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:minWidth="66dp"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="@string/open_perm"
+                    android:fontFamily="@font/almarai_bold"
+                    android:textSize="12sp"
+                    android:textColor="@color/lilac_deep"
+                    android:background="@drawable/bg_btn_ghost"
+                    android:clickable="true" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="9dp"
+                android:layout_marginBottom="9dp"
+                android:background="@color/line" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/perm_acc"
+                        android:fontFamily="@font/plex_medium"
+                        android:textSize="13sp"
+                        android:textColor="@color/ink" />
+
+                    <TextView
+                        android:id="@+id/acc_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/plex_regular"
+                        android:textSize="11sp"
+                        android:textColor="@color/muted" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btn_acc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:minWidth="66dp"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="@string/open_perm"
+                    android:fontFamily="@font/almarai_bold"
+                    android:textSize="12sp"
+                    android:textColor="@color/lilac_deep"
+                    android:background="@drawable/bg_btn_ghost"
+                    android:clickable="true" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:text="@string/perm_note"
+                android:fontFamily="@font/plex_regular"
+                android:textSize="10.5sp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/muted" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btn_start"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:text="@string/start_overlay"
+            android:fontFamily="@font/almarai_extrabold"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            android:background="@drawable/bg_primary"
+            android:clickable="true" />
+
+        <!-- try card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="15dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/try_title"
+                android:fontFamily="@font/almarai_bold"
+                android:textSize="15sp"
+                android:textColor="@color/ink" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="@string/try_desc"
+                android:fontFamily="@font/plex_regular"
+                android:textSize="11.5sp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/muted" />
+
+            <EditText
+                android:id="@+id/try_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:minHeight="60dp"
+                android:maxLines="4"
+                android:background="@drawable/bg_input"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="11dp"
+                android:paddingBottom="11dp"
+                android:hint="@string/try_hint"
+                android:fontFamily="@font/plex_regular"
+                android:textSize="13sp"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/hint"
+                android:inputType="textMultiLine|textCapSentences"
+                android:importantForAutofill="no" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btn_try_enc"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/action_encrypt"
+                    android:fontFamily="@font/almarai_bold"
+                    android:textSize="13sp"
+                    android:textColor="@color/white"
+                    android:background="@drawable/bg_action"
+                    android:clickable="true" />
+
+                <TextView
+                    android:id="@+id/btn_try_dec"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/action_decrypt"
+                    android:fontFamily="@font/almarai_bold"
+                    android:textSize="13sp"
+                    android:textColor="@color/lilac_deep"
+                    android:background="@drawable/bg_btn_ghost"
+                    android:clickable="true" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/try_result"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:fontFamily="@font/plex_regular"
+                android:textSize="12sp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/ink"
+                android:textIsSelectable="true" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="@string/footer"
+            android:fontFamily="@font/plex_regular"
+            android:textSize="10.5sp"
+            android:textColor="@color/muted" />
+    </LinearLayout>
+</ScrollView>

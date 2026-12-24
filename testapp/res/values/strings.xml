@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">محادثة تجريبية</string>
+    <string name="hint">اكتب رسالة…</string>
+    <string name="send">إرسال</string>
+</resources>

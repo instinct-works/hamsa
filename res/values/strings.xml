@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">همسة</string>
+    <string name="tagline">اكتب عادي… واللي يوصل الشات محدش غيرك يفهمه.</string>
+    <string name="bubble_letter">ه</string>
+
+    <string name="panel_tagline">محدش غيرك</string>
+    <string name="tab_write">أكتب</string>
+    <string name="tab_read">أقرا</string>
+    <string name="hint_write">اكتب هنا عادي…</string>
+    <string name="hint_read">الصق الكود هنا…</string>
+    <string name="action_encrypt">شفر</string>
+    <string name="action_decrypt">فك</string>
+    <string name="empty_hint">لسه مفيش كلام هنا.</string>
+    <string name="take_from_field">خد اللي في الخانة</string>
+
+    <string name="status_placed">الكود اتحط في خانة الشات ✓ ابعت من عنده.</string>
+    <string name="status_no_field">مقدرتش أوصل لخانة الشات. الكود ظاهر فوق، اضغط عليه مطولاً وانسخه.</string>
+    <string name="status_no_service">خدمة الوصول مقفولة. افتح همسة من التطبيق وشغّلها.</string>
+    <string name="status_nothing">اكتب حاجة الأول.</string>
+    <string name="status_paste_first">الصق الكود اللي عايز تفكه.</string>
+    <string name="status_opened">دي الرسالة الحقيقية ✓</string>
+    <string name="status_wrong_key">مش عارف أفك دي. اتأكد إن المفتاح هو اللي اتشفرت بيه.</string>
+    <string name="status_no_key">مفيش مفتاح. افتح تطبيق همسة وحط المفتاح الأول.</string>
+    <string name="status_crypto_fail">حصلت مشكلة في التشفير.</string>
+
+    <string name="key_title">المفتاح</string>
+    <string name="key_desc">ده المفتاح اللي بيقفل ويفتح كلامك. الصقه هنا مرة واحدة، وهو نفسه اللي معايا. من غيره محدش يقدر يقرا حاجة.</string>
+    <string name="key_hint">الصق المفتاح هنا</string>
+    <string name="key_save">احفظ المفتاح</string>
+    <string name="key_new">مفتاح جديد</string>
+    <string name="key_saved">المفتاح محفوظ ✓</string>
+    <string name="key_empty">اكتب المفتاح الأول.</string>
+    <string name="key_generated">اتعمل مفتاح جديد. انسخه واحفظه — لو حفظت غيره، الرسايل القديمة مش هتتقرا.</string>
+    <string name="key_current">المفتاح الحالي محمّل في الخانة فوق.</string>
+
+    <string name="perm_title">الأذون</string>
+    <string name="perm_overlay">الظهور فوق التطبيقات</string>
+    <string name="perm_acc">خدمة الوصول</string>
+    <string name="perm_on">شغال ✓</string>
+    <string name="perm_off">مقفول</string>
+    <string name="open_perm">افتح</string>
+    <string name="perm_note">همسة مش طالبة إذن إنترنت خالص، فمفيش حاجة تقدر تطلع منها. خدمة الوصول بتستخدمها بس عشان تحط الكود في الخانة اللي انت واقف فيها.</string>
+
+    <string name="start_overlay">افتح همسة</string>
+    <string name="start_no_overlay">لازم تسمح بالظهور فوق التطبيقات الأول.</string>
+    <string name="start_done">همسة فتحت. دوّر على الفقاعة على الشاشة.</string>
+
+    <string name="try_title">جرّب هنا</string>
+    <string name="try_desc">اكتب جملة، دوس «شفر»، وشوف الشكل اللي هيطلع في الشات. وبعدين الزق الكود ودوس «فك».</string>
+    <string name="try_hint">اكتب جملة…</string>
+
+    <string name="notif_channel">همسة شغالة</string>
+    <string name="notif_title">همسة شغالة</string>
+    <string name="notif_text">دوس على الفقاعة عشان تكتب</string>
+
+    <string name="acc_desc">همسة بتحتاج خدمة الوصول عشان تحط الكود في خانة الشات اللي انت واقف فيها، وتقرا اللي فيها. مفيش إنترنت في التطبيق، فمفيش حاجة بتطلع منه.</string>
+    <string name="acc_summary">تحط الكود في خانة الشات وتقراها</string>
+
+    <string name="footer">مجاني • مفتوح المصدر • GPL-3.0 • من غير إنترنت ولا حساب ولا إعلانات</string>
+</resources>

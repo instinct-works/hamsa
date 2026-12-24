@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bubble_root"
+    android:layout_width="54dp"
+    android:layout_height="54dp"
+    android:background="@drawable/bg_bubble_fab"
+    android:clickable="true"
+    android:focusable="false"
+    android:elevation="8dp">
+
+    <TextView
+        android:id="@+id/bubble_letter"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="@string/bubble_letter"
+        android:fontFamily="@font/almarai_extrabold"
+        android:textSize="23sp"
+        android:textColor="@color/white"
+        android:includeFontPadding="false" />
+</FrameLayout>

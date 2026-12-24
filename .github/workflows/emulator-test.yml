@@ -1,0 +1,51 @@
+name: emulator-test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Python crypto for the test message
+        run: python3 -m pip install --quiet cryptography
+
+      - name: Run the flow on a real emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: python3 ci/emulator_test.py
+
+      - name: Publish the screenshots back to the repo
+        if: always()
+        run: |
+          git config user.name "hamsa-ci"
+          git config user.email "ci@instinct.works"
+          git add -f screenshots
+          git commit -m "ci: emulator screenshots" || echo "nothing to commit"
+          git push || echo "push skipped"

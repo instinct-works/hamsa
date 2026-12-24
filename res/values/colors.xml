@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FBF6F1</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#2B2733</color>
+    <color name="muted">#8B849A</color>
+    <color name="hint">#BAB3C6</color>
+    <color name="line">#F0EAF7</color>
+    <color name="lilac">#B79CF6</color>
+    <color name="lilac_deep">#6E4FD6</color>
+    <color name="white">#FFFFFF</color>
+    <color name="mint">#A8D8C4</color>
+    <color name="mint_deep">#3F9E7C</color>
+</resources>
