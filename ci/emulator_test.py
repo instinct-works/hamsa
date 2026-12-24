@@ -171,6 +171,11 @@ def main():
     log("test key length", len(KEY))
 
     time.sleep(10)
+    # the emulator's launcher ANRs constantly under software rendering; hide those dialogs for good
+    adb("shell settings put global hide_error_dialogs 1")
+    adb("shell am force-stop com.google.android.apps.nexuslauncher")
+    adb("shell pm disable-user --user 0 com.google.android.apps.nexuslauncher")
+    adb("shell settings put secure anr_show_background 0")
     w, h, d = screen()
     log("screen", w, h, "density", d)
     log(adb("shell getprop ro.build.version.release").stdout.strip(), "API",
