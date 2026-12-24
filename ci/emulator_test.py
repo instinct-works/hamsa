@@ -56,7 +56,33 @@ def shot(name):
     log("shot", name, os.path.getsize(p), "bytes")
 
 
+def clear_dialogs():
+    """Emulators throw 'isn't responding' dialogs at boot; they swallow taps and dumps."""
+    for _ in range(3):
+        nodes = dump()
+        hit = None
+        for n in nodes:
+            t = n["text"]
+            if "isn't responding" in t or t == "Wait" or t == "Close app":
+                hit = n
+                break
+        if not hit:
+            return
+        target = None
+        for n in nodes:
+            if n["text"] == "Wait":
+                target = n
+                break
+        if target:
+            log("dismissing dialog:", hit["text"])
+            tap(target["cx"], target["cy"])
+        else:
+            adb("shell input keyevent 4")
+        time.sleep(1.5)
+
+
 def dump(tries=5):
+    sh("rm -f /tmp/ui.xml")
     for _ in range(tries):
         r = sh("adb shell uiautomator dump /sdcard/ui.xml")
         if "dumped" in (r.stdout + r.stderr).lower():
@@ -97,6 +123,7 @@ def find(nodes, text=None, rid=None, cls=None):
 def wait_for(text=None, rid=None, cls=None, timeout=20):
     end = time.time() + timeout
     while time.time() < end:
+        clear_dialogs()
         n = find(dump(), text=text, rid=rid, cls=cls)
         if n:
             return n
@@ -143,6 +170,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     log("test key length", len(KEY))
 
+    time.sleep(10)
     w, h, d = screen()
     log("screen", w, h, "density", d)
     log(adb("shell getprop ro.build.version.release").stdout.strip(), "API",
@@ -161,6 +189,7 @@ def main():
         adb("shell settings get secure enabled_accessibility_services").stdout.strip())
 
     # 1. the other app
+    clear_dialogs()
     adb("shell am start -n %s/.ChatActivity" % CHAT)
     time.sleep(3)
     n = wait_for(rid=CHAT + ":id/chat_input")
@@ -170,7 +199,8 @@ def main():
 
     # 2. Hamsa setup screen
     adb("shell am start -n %s/.MainActivity" % PKG)
-    time.sleep(3)
+    time.sleep(4)
+    clear_dialogs()
     shot("02-hamsa-setup.png")
 
     n = wait_for(rid=PKG + ":id/key_input")
