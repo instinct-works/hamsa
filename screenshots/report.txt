@@ -1,0 +1,59 @@
+test key length 43
+screen 1080 2340 density 440
+14 API 34
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+accessibility: com.instinctworks.hamsa/com.instinctworks.hamsa.HamsaAccessibilityService
+tap chat input (focus it) 669 2188
+shot 01-test-chat-app.png 44436 bytes
+shot 02-hamsa-setup.png 162625 bytes
+tap key field 540 746
+shot 03-key-typed.png 169959 bytes
+tap save key 770 893
+shot 04-key-saved.png 183102 bytes
+tap start overlay 540 1779
+overlay service entries on device: 3
+---- hamsa windows ----
+Window #7 Window{1ac675b u0 com.instinctworks.hamsa}:
+    Frames: parent=[0,136][1080,2274] display=[-100000,-100000][100000,100000] frame=[22,1033][170,1181] last=[22,1033][170,1181] insetsChanged=false
+  Window #8 Window{30d0298 u0 ShellDropTarget}:
+--
+  Window #12 Window{e8f6339 u0 com.instinctworks.hamsa/com.instinctworks.hamsa.MainActivity}:
+    Frames: parent=[0,0][1080,2340] display=[0,0][1080,2340] frame=[0,0][1080,2340] last=[0,0][1080,2340] insetsChanged=false
+  Window #13 Window{7197c84 u0 com.android.systemui.wallpapers.ImageWallpaper}:
+shot 05-bubble-over-chat.png 112230 bytes
+bubble expected at 96 1056
+shot 06-panel-over-chat.png 83531 bytes
+shot 07-panel-open.png 83970 bytes
+shot 08-typed-in-panel.png 84803 bytes
+tap seal button 161 714
+shot 09-sealed-status.png 120776 bytes
+tap minimise 211 339
+shot 10-sealed-text-in-chat-field.png 112581 bytes
+tap chat send 143 1452
+shot 11-sent-in-chat.png 112689 bytes
+tap read tab 309 458
+tap panel input 641 776
+shot 12-wire-pasted.png 167848 bytes
+tap open button 161 775
+shot 13-decrypted.png 178835 bytes
+---- declared permissions on device ----
+        e8e1071 com.instinctworks.hamsa/.HamsaAccessibilityService filter 3e59e56 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+    installPermissionsFixed=true
+    requested permissions:
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.FOREGROUND_SERVICE
+      android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+      android.permission.POST_NOTIFICATIONS
+    install permissions:
+      android.permission.SYSTEM_ALERT_WINDOW: granted=false
+      android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.FOREGROUND_SERVICE_SPECIAL_USE: granted=true
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+      com.google.android.permissioncontroller:
+
+network permissions found: NONE
+accessibility enabled: 1
