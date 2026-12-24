@@ -103,6 +103,7 @@ def dump(tries=5):
             "text": n.get("text", ""),
             "rid": n.get("resource-id", ""),
             "cls": n.get("class", ""),
+            "focused": n.get("focused", "false") == "true",
             "cx": (x1 + x2) // 2, "cy": (y1 + y2) // 2,
         })
     return out
@@ -155,6 +156,23 @@ def type_text(s):
     for i in range(0, len(payload), 10):
         adb("shell input text '%s'" % payload[i:i + 10])
         time.sleep(0.25)
+
+
+def focus_field(rid, tries=4):
+    """Tap a field and confirm it really took the focus before typing into it."""
+    for i in range(tries):
+        n = find(dump(), rid=rid)
+        if n is None:
+            time.sleep(1.5)
+            continue
+        if n["focused"]:
+            return n
+        tap_node(n, "field " + rid.split("/")[-1])
+        time.sleep(1.2)
+        n2 = find(dump(), rid=rid)
+        if n2 and n2["focused"]:
+            return n2
+    return None
 
 
 def field_text(rid):
@@ -221,7 +239,11 @@ def main():
     if not n:
         log("FAILED: key field not found")
         return 1
-    tap_node(n, "key field")
+    n = focus_field(PKG + ":id/key_input")
+    if not n:
+        log("FAILED: key field never took focus")
+        shot("dbg-key-focus.png")
+        return 1
     type_text(KEY)
     time.sleep(1)
     got = field_text(PKG + ":id/key_input")
@@ -307,9 +329,9 @@ def main():
     if tab:
         tap_node(tab, "read tab")
         time.sleep(1)
-    inp = find(dump(), rid=PKG + ":id/input")
-    if inp:
-        tap_node(inp, "panel input")
+    inp = focus_field(PKG + ":id/input")
+    if not inp:
+        log("WARN: panel input did not report focus; typing anyway")
     type_text(WIRE)
     time.sleep(1)
     got = field_text(PKG + ":id/input")
