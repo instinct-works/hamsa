@@ -242,13 +242,17 @@ def main():
     time.sleep(2)
     shot("06-panel-over-chat.png")
 
-    n = wait_for(rid=PKG + ":id/btn_action", timeout=10)
+    n = wait_for(rid=PKG + ":id/btn_action", timeout=8)
     if not n:
-        log("panel did not open on first tap, trying nearby points")
-        for dx, dy in ((0, -20), (0, 20), (20, 0), (-20, 0)):
-            tap(bx + dx, by + dy)
-            time.sleep(1.5)
-            n = wait_for(rid=PKG + ":id/btn_action", timeout=6)
+        log("panel did not open on the computed point, scanning down the bubble column")
+        for y in range(by - 140, by + 260, 30):
+            for x in (bx, bx + 30, bx + 60):
+                tap(x, y)
+                time.sleep(0.8)
+                n = find(dump(), rid=PKG + ":id/btn_action")
+                if n:
+                    log("panel opened at", x, y)
+                    break
             if n:
                 break
     if not n:
